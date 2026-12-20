@@ -6,9 +6,9 @@ from backend.database import initialize_database
 app = Flask(
     __name__,
     template_folder="templates",
-    static_folder="static"
+    static_folder="Static"
 )
-
+initialize_database()
 # Register backend API routes
 app.register_blueprint(api)
 
