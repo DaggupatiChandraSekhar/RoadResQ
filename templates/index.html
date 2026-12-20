@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadResQ | Smart Road Safety</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+
+    <a href="/" class="logo">
+        <span class="shield">🚘</span>
+        <span>Road<span class="red">ResQ</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/" class="active">⌂ Home</a>
+        <a href="/monitoring">◈ Monitoring</a>
+        <a href="/dashboard">▦ Dashboard</a>
+    </nav>
+
+    <a href="/monitoring" class="nav-button">
+        Start Monitoring
+    </a>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Every Second<br>
+            Can <span>Save a Life.</span>
+        </h1>
+
+        <p>
+            RoadResQ uses smartphone sensors and GPS
+            technology to detect potential accidents
+            and support faster emergency response.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/monitoring" class="primary-button">
+                ▶ Start Monitoring
+            </a>
+
+            <a href="/dashboard" class="secondary-button">
+                ▥ View Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features">
+
+    <div class="feature-card">
+
+        <div class="feature-icon">📱</div>
+
+        <div>
+            <h3>Sensor Monitoring</h3>
+
+            <p>
+                Detect unusual movement using
+                accelerometer and gyroscope.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="feature-icon">📍</div>
+
+        <div>
+            <h3>GPS Location</h3>
+
+            <p>
+                Find the location of a potential
+                road accident.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="feature-icon">🚑</div>
+
+        <div>
+            <h3>Emergency Alerts</h3>
+
+            <p>
+                Support emergency notifications
+                for faster response.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SAFETY BANNER -->
+<section class="safety-banner">
+
+    <div class="safety-icon">🛡️</div>
+
+    <div>
+        <h2>Together for Safer Roads</h2>
+
+        <p>
+            Smart Technology. Faster Response.
+            Safer Communities.
+        </p>
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <p>© 2026 RoadResQ. All Rights Reserved.</p>
+
+    <p>Smart Technology for Safer Roads.</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

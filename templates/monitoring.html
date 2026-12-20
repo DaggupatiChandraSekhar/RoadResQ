@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadResQ | Live Monitoring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">🛡️ Road<span class="red">ResQ</span></a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/monitoring" class="active">Monitoring</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <a href="/" class="nav-button">Back Home</a>
+</header>
+
+<main class="monitoring-page">
+
+    <section class="section-heading">
+        <h2>Live Accident Monitoring</h2>
+        <p>Monitor smartphone motion sensors and GPS location.</p>
+    </section>
+
+    <section class="feature-card monitoring-status">
+        <h3>Monitoring Status</h3>
+        <p id="monitoringStatus">Monitoring is currently stopped.</p>
+        <span id="sensorStatus">Sensors: Inactive</span>
+
+        <div class="hero-buttons">
+            <button id="startMonitoring" class="primary-button">
+                Start Monitoring
+            </button>
+
+            <button id="stopMonitoring" class="secondary-button" disabled>
+                Stop Monitoring
+            </button>
+        </div>
+    </section>
+
+    <section class="features">
+
+        <article class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Accelerometer</h3>
+            <p>X: <span id="accX">--</span> m/s²</p>
+            <p>Y: <span id="accY">--</span> m/s²</p>
+            <p>Z: <span id="accZ">--</span> m/s²</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Gyroscope</h3>
+            <p>X: <span id="gyroX">--</span> rad/s</p>
+            <p>Y: <span id="gyroY">--</span> rad/s</p>
+            <p>Z: <span id="gyroZ">--</span> rad/s</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>GPS Location</h3>
+            <p>Latitude: <span id="latitude">--</span></p>
+            <p>Longitude: <span id="longitude">--</span></p>
+            <button id="getLocation" class="primary-button">
+                Get Location
+            </button>
+        </article>
+
+    </section>
+
+    <section class="feature-card">
+        <h3>Emergency Assistance</h3>
+        <p id="alertStatus">No emergency alert has been triggered.</p>
+        <button id="emergencyButton" class="primary-button">
+            Send Emergency Alert
+        </button>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 RoadResQ. All Rights Reserved.</p>
+    <p>Smart Technology for Safer Roads.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/sensors.js') }}"></script>
+<script src="{{ url_for('static', filename='js/location.js') }}"></script>
+<script src="{{ url_for('static', filename='js/alert.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
