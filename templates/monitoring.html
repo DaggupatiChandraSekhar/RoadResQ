@@ -83,6 +83,38 @@
         </button>
     </section>
 
+    <!-- Automatic Accident Confirmation -->
+    <div id="accidentCountdown" class="accident-overlay" hidden>
+
+        <div class="accident-modal">
+
+            <div class="accident-warning-icon">⚠️</div>
+
+            <h2>Potential Accident Detected!</h2>
+
+            <p>
+                Unusual movement patterns have been detected.
+                Are you safe?
+            </p>
+
+            <div id="countdownTimer" class="countdown-timer">
+                15
+            </div>
+
+            <p class="countdown-message">
+                An incident will be registered when the countdown ends.
+            </p>
+
+            <button
+                id="cancelAccidentAlert"
+                class="cancel-alert-button">
+                I'M SAFE — CANCEL ALERT
+            </button>
+
+        </div>
+
+    </div>
+
 </main>
 
 <footer class="footer">

@@ -5,7 +5,8 @@ from backend.services import (
     register_incident,
     fetch_incidents,
     change_incident_status,
-    process_sensor_batch
+    process_sensor_batch,
+    confirm_accident
 )
 
 api = Blueprint("api", __name__)
@@ -46,20 +47,38 @@ def detect_sensor_batch():
                 "error": "Acceleration and gyroscope data required"
             }), 400
 
-    result = process_sensor_batch(samples)
+    latitude = data.get("latitude")
+    longitude = data.get("longitude")
+
+    session_id = data.get("session_id")
+
+    result = process_sensor_batch(
+        samples,
+        latitude=latitude,
+        longitude=longitude,
+        session_id=session_id
+    )
     return jsonify(result), 200
 
 
-# Register Incident
-@api.route("/api/incidents", methods=["POST"])
-def create_incident_route():
+# Confirm Accident After Countdown
+@api.route("/api/incidents/confirm", methods=["POST"])
+def confirm_accident_route():
+
     data = request.get_json(silent=True)
 
-    if not data or "severity" not in data or "timestamp" not in data:
-        return jsonify({"error": "Missing required fields"}), 400
+    if not data or not isinstance(data, dict):
+        return jsonify({"error": "Invalid JSON request"}), 400
 
-    result = register_incident(data)
-    return jsonify(result), 201
+    if not data.get("session_id"):
+        return jsonify({"error": "Session ID is required"}), 400
+
+    if not data.get("timestamp"):
+        return jsonify({"error": "Timestamp is required"}), 400
+
+    result, status_code = confirm_accident(data)
+
+    return jsonify(result), status_code
 
 
 # Get All Incidents
@@ -81,3 +100,38 @@ def update_status_route(incident_id):
     return jsonify({
         "message": "Incident status updated successfully"
     }), 200
+# Manual Emergency Alert
+@api.route("/api/alerts", methods=["POST"])
+def create_emergency_alert():
+
+    data = request.get_json(silent=True)
+
+    if not data:
+        return jsonify({"error": "Invalid JSON request"}), 400
+
+    location = data.get("location", {})
+
+    if not isinstance(location, dict):
+        return jsonify({"error": "Invalid location data"}), 400
+
+    latitude = location.get("latitude")
+    longitude = location.get("longitude")
+
+    if latitude is None or longitude is None:
+        return jsonify({"error": "GPS coordinates are required"}), 400
+
+    from backend.services import register_incident
+
+    result = register_incident({
+        "sensor_id": "manual_emergency",
+        "severity": "HIGH",
+        "latitude": latitude,
+        "longitude": longitude,
+        "timestamp": data.get("timestamp_ms"),
+        "reason": "Manual emergency alert triggered by user."
+    })
+
+    return jsonify({
+        "message": "Emergency alert registered successfully.",
+        "incident_id": result["incident_id"]
+    }), 201

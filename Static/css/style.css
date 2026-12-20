@@ -352,3 +352,74 @@ body {
         text-align: center;
     }
 }
+/* =================================
+   ACCIDENT CONFIRMATION COUNTDOWN
+================================= */
+
+.accident-overlay[hidden] {
+    display: none !important;
+}
+
+.accident-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.accident-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+.accident-warning-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.accident-modal h2 {
+    color: #dc2626;
+    margin-bottom: 12px;
+}
+
+.accident-modal p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.countdown-timer {
+    font-size: 64px;
+    font-weight: 800;
+    color: #dc2626;
+    margin: 20px 0;
+}
+
+.countdown-message {
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.cancel-alert-button {
+    width: 100%;
+    padding: 15px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cancel-alert-button:hover {
+    background: #15803d;
+}
