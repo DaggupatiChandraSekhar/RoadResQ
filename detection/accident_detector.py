@@ -1,8 +1,10 @@
 """
-RoadResQ - Accident Detection Engine
+RoadResQ - Improved Accident Detection Engine
 
-Rule-based detection using consecutive unusual
-acceleration and rotational movement readings.
+Rule-based detection using:
+1. High acceleration
+2. High rotational movement
+3. Consecutive unusual sensor events
 """
 
 from detection.config import (
@@ -40,8 +42,13 @@ def detect_accident(samples):
     peak_acceleration = max(acceleration_values)
     peak_angular_velocity = max(angular_values)
 
-    average_acceleration = sum(acceleration_values) / len(acceleration_values)
-    average_angular_velocity = sum(angular_values) / len(angular_values)
+    average_acceleration = (
+        sum(acceleration_values) / len(acceleration_values)
+    )
+
+    average_angular_velocity = (
+        sum(angular_values) / len(angular_values)
+    )
 
     indicators = []
 
@@ -51,7 +58,7 @@ def detect_accident(samples):
     if peak_angular_velocity >= ANGULAR_VELOCITY_THRESHOLD:
         indicators.append("HIGH_ROTATIONAL_MOVEMENT")
 
-    # Check for consecutive simultaneous unusual readings
+    # Count consecutive readings containing both indicators.
     consecutive_events = 0
     maximum_consecutive_events = 0
 
@@ -77,20 +84,33 @@ def detect_accident(samples):
         else:
             consecutive_events = 0
 
+    # Accident-like event requires sustained combined movement.
     potential_accident = (
         maximum_consecutive_events >= MIN_CONSECUTIVE_EVENTS
     )
 
     if potential_accident:
+
         risk_level = "HIGH"
-        reason = "Consecutive unusual acceleration and rotational movement detected."
+
+        reason = (
+            "Consecutive high-acceleration and rotational "
+            "movement events detected."
+        )
 
     elif indicators:
+
         risk_level = "MEDIUM"
-        reason = "Unusual movement detected. Further confirmation required."
+
+        reason = (
+            "Unusual sensor movement detected. "
+            "Further confirmation required."
+        )
 
     else:
+
         risk_level = "LOW"
+
         reason = "No significant unusual movement detected."
 
     return {
@@ -98,12 +118,16 @@ def detect_accident(samples):
         "risk_level": risk_level,
         "reason": reason,
         "indicators_detected": indicators,
+
         "sensor_summary": {
             "peak_acceleration": round(peak_acceleration, 2),
             "average_acceleration": round(average_acceleration, 2),
+
             "peak_angular_velocity": round(peak_angular_velocity, 2),
             "average_angular_velocity": round(average_angular_velocity, 2),
+
             "maximum_consecutive_events": maximum_consecutive_events,
+
             "valid_samples": len(processed)
         }
     }

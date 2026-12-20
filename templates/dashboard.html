@@ -6,6 +6,9 @@
     <title>RoadResQ | Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 </head>
 <body>
 
@@ -53,6 +56,15 @@
     <section class="feature-card">
         <h3>Recent Activity</h3>
 
+    <section class="feature-card">
+    <h3>Incident Locations</h3>
+    <p>Geographical overview of registered incidents.</p>
+
+    <div id="incidentMap"
+         style="height: 400px; width: 100%; border-radius: 12px; margin-top: 20px;">
+    </div>
+</section>
+
         <div style="overflow-x:auto;">
             <table style="width:100%; text-align:left; border-spacing:0 15px;">
                 <thead>
@@ -82,6 +94,7 @@
     <p>© 2026 RoadResQ. All Rights Reserved.</p>
     <p>Smart Technology for Safer Roads.</p>
 </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 

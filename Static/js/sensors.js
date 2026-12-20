@@ -11,6 +11,7 @@ let sensorTimer = null;
 let monitoringActive = false;
 let sessionId = null;
 let sendingBatch = false;
+let currentLocation = null;
 
 function degreesToRadians(value) {
     return value * Math.PI / 180;
@@ -25,7 +26,7 @@ function updateValue(id, value) {
 
 function collectSensorData(event) {
     if (!monitoringActive) return;
-
+    console.log("Motion event received:", event);
     const acceleration = event.acceleration;
     const fallback = event.accelerationIncludingGravity;
     const rotation = event.rotationRate;
@@ -47,6 +48,14 @@ function collectSensorData(event) {
     const gx = degreesToRadians(rotation.beta);
     const gy = degreesToRadians(rotation.gamma);
     const gz = degreesToRadians(rotation.alpha);
+    console.log("RAW SENSOR VALUES:", {
+        acceleration: selected,
+        rotation: rotation
+    });
+
+    console.log("PROCESSED SENSOR VALUES:", {
+        ax, ay, az, gx, gy, gz
+    });
 
     if (![ax, ay, az, gx, gy, gz].every(Number.isFinite)) {
         return;
@@ -91,6 +100,8 @@ async function sendSensorBatch() {
             },
             body: JSON.stringify({
                 session_id: sessionId,
+                latitude: currentLocation?.latitude ?? null,
+                longitude: currentLocation?.longitude ?? null,
                 samples: batch
             })
         });
@@ -104,9 +115,11 @@ async function sendSensorBatch() {
         console.log("RoadResQ batch processed:", result);
 
         if (result.potential_accident) {
-            alert(
-                "Potential accident detected!\nRisk: " +
-                result.risk_level
+
+            startAccidentCountdown(
+                result,
+                sessionId,
+                currentLocation
             );
         }
     } catch (error) {
@@ -135,6 +148,15 @@ async function startSensorMonitoring() {
 
     sensorReadings = [];
     sessionId = crypto.randomUUID();
+
+    try {
+        currentLocation = await getCurrentLocation();
+        console.log("Monitoring GPS location:", currentLocation);
+    } catch (error) {
+        console.warn("GPS unavailable:", error.message);
+        currentLocation = null;
+    }
+
     monitoringActive = true;
 
     window.addEventListener("devicemotion", collectSensorData);

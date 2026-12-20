@@ -33,7 +33,7 @@ def dashboard():
 
 # HEALTH CHECK
 @app.route("/health")
-@app.route("/api/health")
+
 def health():
     return jsonify({
         "project": "RoadResQ",
