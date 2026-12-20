@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadResQ | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">🛡️ Road<span class="red">ResQ</span></a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/monitoring">Monitoring</a>
+        <a href="/dashboard" class="active">Dashboard</a>
+    </nav>
+
+    <a href="/monitoring" class="nav-button">Start Monitoring</a>
+</header>
+
+<main class="monitoring-page">
+
+    <section class="section-heading">
+        <h2>RoadResQ Dashboard</h2>
+        <p>Overview of accident monitoring activity and system information.</p>
+    </section>
+
+    <section class="features">
+
+        <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Total Monitoring Sessions</h3>
+            <h2 id="totalSessions">0</h2>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Potential Accidents</h3>
+            <h2 id="totalAccidents">0</h2>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">📡</div>
+            <h3>System Status</h3>
+            <h2 id="systemStatus">Ready</h2>
+        </article>
+
+    </section>
+
+    <section class="feature-card">
+        <h3>Recent Activity</h3>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%; text-align:left; border-spacing:0 15px;">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="activityTable">
+                    <tr>
+                        <td colspan="3">Loading activity...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <button id="refreshDashboard" class="primary-button">
+        Refresh Dashboard
+    </button>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 RoadResQ. All Rights Reserved.</p>
+    <p>Smart Technology for Safer Roads.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
