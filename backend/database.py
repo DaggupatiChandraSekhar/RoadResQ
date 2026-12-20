@@ -1,16 +1,24 @@
-
 import sqlite3
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATABASE_DIR = BASE_DIR / "database"
+
+# Vercel uses temporary storage.
+if os.getenv("VERCEL"):
+    DATABASE_DIR = Path("/tmp")
+else:
+    DATABASE_DIR = BASE_DIR / "database"
+
 DATABASE_PATH = DATABASE_DIR / "roadresq.db"
 
 
 def get_db_connection():
     DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
+
     return connection
 
 
@@ -34,7 +42,6 @@ def initialize_database():
         )
     """)
 
-    # Add new columns to an existing database safely
     existing_columns = [
         row["name"] for row in
         connection.execute("PRAGMA table_info(incidents)").fetchall()
